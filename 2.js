@@ -4,46 +4,41 @@
 
 // { fullName: "", userId: "", universityName: "", }
 
-const universitiesBD = require("./universities_db.json")
-const studentsBD = require("./students_db.json")
+const universitiesBD = require("./universities_db.json");
+const studentsBD = require("./students_db.json");
 
+function estudiantesMatriculados() {
+  let report = [];
+  let studentCodeUni = "";
+  let carrera = "";
+  let studentName = "";
+  let idUser = "";
+  let uniName = "";
 
-function estudiantesMatriculados (){
+  studentsBD.forEach((student) => {
+    studentCodeUni = student.universityCode;
+    carrera = student.career;
+    studentName = student.firstName + " " + student.lastName;
+    idUser = student.userId;
 
-    let report = {}
-    let studentCodeUni = ""
-    let carrera = ""
-    let studentName = ""
-    let idUser = ""
-    let uniName = ""
-
-    studentsBD.forEach(student => {
-        studentCodeUni = student.universityCode
-        carrera = student.career
-        studentName = student.firstName + " " + student.lastName
-        idUser = student.userId
-
-        universitiesBD.forEach(university => {
-            if (studentCodeUni === university.code) {
-                university.offeredCareers.forEach(offerCarrer => {
-                    uniName = offerCarrer.universityName
-                    if (offerCarrer.includes(carrera) && student.status === "Matriculado") {
-                        report = { 
-                            fullName: studentName, 
-                            userId: idUser, 
-                            universityName: uniName }
-                    }
-                });
-                
-            }
-        });
+    universitiesBD.forEach((university) => {
+      if (studentCodeUni === university.code) {
+          if (
+            !university.offeredCareers.includes(carrera) &&
+            student.status === "Matriculado"
+          ) {
+            report.push({
+              fullName: studentName,
+              userId: idUser,
+              universityName: uniName,
+            });
+          }
+        
+      }
     });
+  });
 
-    return report
+  return report;
 }
 
-console.log(estudiantesMatriculados ())
-
-
-
-
+console.log(estudiantesMatriculados());

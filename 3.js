@@ -28,9 +28,9 @@ function studentReport(studentName, subject){
             count ++ 
         }
     });
-     result = promedio % count
+     result = promedio / count
        
-         if (promedio >= 3.0) {
+         if (result >= 3.0) {
                 return true
             }else {
                 return false
@@ -38,4 +38,4 @@ function studentReport(studentName, subject){
 
 }
 
-console.log(studentReport("Oscar Téllez", "Tipografía"))
+console.log(studentReport("Helena Correa", "Logística"))

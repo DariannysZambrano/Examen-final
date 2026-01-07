@@ -13,10 +13,10 @@ function findStudent(){
         }
     });
 
-    let fullName = ""
+    let fullName = []
     studentsBD.forEach(student => {
         if(student.universityCode === idUniversities && student.originCity === "Mosquera"){
-            fullName = student.firstName + " " + student.lastName
+            fullName.push(student.firstName + " " + student.lastName)
         }
     });
 
