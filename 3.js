@@ -10,7 +10,7 @@ const gradesBD = require("./grades_db.json")
 
 function studentReport(studentName, subject){
 
-    let fullName = ""
+
     let studentId = ""
     studentsBD.forEach(student => {
         fullName = student.firstName + " " + student.lastName
@@ -19,22 +19,22 @@ function studentReport(studentName, subject){
         }
     });
 
-     let promedio = 0;
+     let suma = 0;
      let count = 0;
-     let result = 0
-    gradesBD.forEach(gradee => {
-        if (studentId === gradee.userId) {
-            promedio += gradee.grade
-            count ++ 
+     gradesBD.forEach(grade => {
+        if (studentId === grade.userId && grade.subject === subject) {
+            suma = suma + grade.grade
+            count = count + 1          
         }
-    });
-     result = promedio / count
-       
-         if (result >= 3.0) {
-                return true
-            }else {
-                return false
-            }
+    })
+       let promedio = suma / count  
+    
+    let resultado = false
+    if (promedio >= 3.0) {
+        resultado = true
+    }
+
+     return resultado
 
 }
 
